@@ -46,9 +46,9 @@ def main() -> None:
 
     hls_31 = arb_mid([r for r in t1["hls_table"] if r["d"] == 3 and r["s"] == 1.0][0]["C_HLS"])
     hls_15 = arb_mid([r for r in t1["hls_table"] if r["d"] == 1 and r["s"] == 0.5][0]["C_HLS"])
-    g1 = arb_mid([r for r in t1["bounds_1d_conditional_sample"] if r["N"] == 1 and r["s"] == 0.5 and r["M_tilde"] == 2.0][0]["gap_lb"])
-    g2 = arb_mid([r for r in t1["bounds_1d_conditional_sample"] if r["N"] == 2 and r["s"] == 0.5 and r["M_tilde"] == 4.0][0]["gap_lb"])
-    g4 = arb_mid([r for r in t1["bounds_1d_conditional_sample"] if r["N"] == 4 and r["s"] == 0.8 and r["M_tilde"] == 8.0][0]["gap_lb"])
+    g1 = arb_mid([r for r in t1["formula_regression_checks_not_increment_bounds"] if r["N"] == 1 and r["s"] == 0.5 and r["M_tilde"] == 1000.0][0]["gap_lb"])
+    g2 = arb_mid([r for r in t1["formula_regression_checks_not_increment_bounds"] if r["N"] == 2 and r["s"] == 0.5 and r["M_tilde"] == 10000.0][0]["gap_lb"])
+    g4 = arb_mid([r for r in t1["formula_regression_checks_not_increment_bounds"] if r["N"] == 4 and r["s"] == 0.8 and r["M_tilde"] == 10000.0][0]["gap_lb"])
 
     t2_05 = [r for r in t2["phi_star_normalization_table"] if r["s"] == 0.5][0]
     q075 = arb_mid(t2["s05_q075_exact_4_over_3pi"])
@@ -73,9 +73,9 @@ def main() -> None:
     checks = [
         ("T1", "c_hls_d3_s1", cpp["t1_c_hls_d3_s1"], hls_31, 1e-13),
         ("T1", "c_hls_d1_s05", cpp["t1_c_hls_d1_s05"], hls_15, 1e-13),
-        ("T1", "gap_1d_N1_s05_M2", cpp["t1_gap_1d_N1_s05_M2"], g1, 1e-13),
-        ("T1", "gap_1d_N2_s05_M4", cpp["t1_gap_1d_N2_s05_M4"], g2, 1e-13),
-        ("T1", "gap_1d_N4_s08_M8", cpp["t1_gap_1d_N4_s08_M8"], g4, 1e-13),
+        ("T1", "formula_reg_N1_s05_M1000", cpp["t1_formula_reg_N1_s05_M1000"], g1, 1e-13),
+        ("T1", "formula_reg_N2_s05_M10000", cpp["t1_formula_reg_N2_s05_M10000"], g2, 1e-13),
+        ("T1", "formula_reg_N4_s08_M10000", cpp["t1_formula_reg_N4_s08_M10000"], g4, 1e-13),
         ("T2", "q075_s05", cpp["t2_q075_s05"], q075, 1e-14),
         ("T2", "bulk_to_peak_s05", cpp["t2_bulk_to_peak_s05"], bp05, 1e-14),
         ("T2", "alpha_crit_s05", cpp["t2_alpha_crit_s05"], ac05, 1e-14),

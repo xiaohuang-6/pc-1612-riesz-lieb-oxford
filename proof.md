@@ -95,7 +95,7 @@ $$
 \varepsilon_* = \min\!\left\{1,\;\left(\frac{\delta}{(1+s)\Lambda_N^{\mathrm{HLS}}(4w)^{-s}}\right)^{1/s}\right\}.
 $$
 
-This **conditional** bound contains zero hidden constants and holds uniformly over every normalized 1D optimizer satisfying the assumed bound $\operatorname{diam}(\operatorname{supp}\rho_N)\,\|\rho_N\|_\infty \le \widetilde{M}$ ($\widetilde{M} > N$), scaling as $\widetilde{M}^{-(2 + 2/s + s)}$ at large $\widetilde{M}$ (exponent $-6.5$ at $s=1/2$, verified by `scripts/prove_theorem_1.py`). Obtaining an *a priori* optimizer-independent upper bound on $\widetilde{M}_N$ (and, in general $d$, on $\delta/L(\nu)^{d/(d+s)}$) remains strictly **open**.
+This **conditional parametric formula** contains zero hidden constants and holds over any normalized 1D optimizer satisfying the assumed bound $\operatorname{diam}(\operatorname{supp}\rho_N)\,\|\rho_N\|_\infty \le \widetilde{M}$ ($\widetilde{M} > N$), scaling as $\widetilde{M}^{-(2 + 2/s + s)}$ at large $\widetilde{M}$ (exponent $-6.5$ at $s=1/2$, verified by `scripts/prove_theorem_1.py` in the asymptotic regime $\widetilde{M} \in \{10^4, 2\times 10^4\}$). **No numerical lower bound on $\Lambda_{N+1}-\Lambda_N$ is claimed here**, because obtaining an *a priori* optimizer-independent upper bound on $\widetilde{M}_N$ (and, in general $d$, on $\delta/L(\nu)^{d/(d+s)}$) remains strictly **open**.
 
 ---
 
@@ -219,9 +219,9 @@ Thus the sharp box suffers an $O(N^{-1})$ surface penalty $|\zeta(s-1)|/N$, stri
 
 ## Verified numerical summary & convergence tables
 
-All symbolic assertions (`SymPy 1.14.0`), 80-dps interval calculations (`python-flint 0.9.0` Arb / `mpmath 1.4.1`), zero-warning ISO C++17 cross-checks (`g++ -std=c++17 -O2 -Wall -Wextra -Werror`), and warm-started multi-level 1D variational sweeps (`scripts/exp_1d_refine.py`, `80.44s`) ran on Perlmutter Slurm compute nodes (reproduction job `64200088`, `COMPLETED 0:0`, empty stderr; initial exploratory runs `64171995` in `dbgPackB` `64173461` and `64183701` in `dbgPackF` `64184260`).
+All symbolic assertions (`SymPy 1.14.0`), 80-dps interval calculations (`python-flint 0.9.0` Arb / `mpmath 1.4.1`), zero-warning ISO C++17 cross-checks (`g++ -std=c++17 -O2 -Wall -Wextra -Werror`), and warm-started multi-level 1D variational sweeps (`scripts/exp_1d_refine.py`, `80.44s`) ran on Perlmutter Slurm compute nodes (jobs `64200088` and `64210414`, both `COMPLETED 0:0`, empty stderr; initial exploratory runs `64171995` in `dbgPackB` `64173461` and `64183701` in `dbgPackF` `64184260`).
 
-### Table 1 — Sharp HLS upper bounds and conditional Theorem 1(b) 1D evaluations ($\widetilde{M} > N$)
+### Table 1 — Sharp HLS upper bounds (unconditional; small-$\widetilde{M}$ 1D `gap_lb` rows removed)
 
 | $(d,s)$ | $C_{\mathrm{HLS}}(s,d)$ | $\Lambda_1^{\mathrm{HLS}} = \frac{1}{2}C_{\mathrm{HLS}}$ | Gaussian $/ C_{\mathrm{HLS}}$ |
 | :--- | :--- | :--- | :--- |
@@ -232,17 +232,7 @@ All symbolic assertions (`SymPy 1.14.0`), 80-dps interval calculations (`python-
 | $(3, 1.00)$ | `2.2940107035` | `1.1470053518` | `0.97246` |
 | $(3, 2.00)$ | `7.3038721194` | `3.6519360597` | `0.96779` |
 
-**Conditional 1D evaluations only** (each row assumes the unproved *a priori* bound $\operatorname{diam}(\operatorname{supp}\rho_N)\,\|\rho_N\|_\infty \le \widetilde{M}$, with $\widetilde{M} > N$ strictly; all $\widetilde{M} = N$ flat-box rows have been **removed** because a flat box is not an optimizer). At $s = 1/2$, $\Delta = 0.5$, $h = 2.5$, $w = 0.25$:
-
-| $N$ | `gap_lb` ($\widetilde{M} = 2N$) | `gap_lb` ($\widetilde{M} = 4N$) | `gap_lb` ($\widetilde{M} = 10N$) |
-| :--- | :--- | :--- | :--- |
-| `1` | `2.2502e-14` | `2.4861e-16` | `6.4404e-19` |
-| `2` | `4.9722e-16` | `5.4936e-18` | `1.4231e-20` |
-| `3` | `5.3463e-17` | `5.9068e-19` | `1.5302e-21` |
-| `4` | `1.0987e-17` | `1.2139e-19` | `3.1447e-22` |
-| `8` | `2.4279e-19` | `2.6824e-21` | `6.9489e-24` |
-
-Illustrative conditional point at $(N=1, s=1/2, \widetilde{M}=5, \Delta=0.5, h=8.0, w=0.1)$: `gap_lb = 3.800334985647963e-15` (strictly conditional on the unproved bound $\widetilde{M}_1 \le 5$). The measured $\widetilde{M}$-scaling exponent between $\widetilde{M}=10$ and $20$ at $N=2, s=1/2$ is **`6.50000000000`**, matching $2 + 2/s + s = 6.5$.
+**No numerical 1D `gap_lb` lower bounds on $\Lambda_{N+1}-\Lambda_N$ are tabulated or claimed.** All earlier numerical rows assuming $\widetilde{M} = N$ (removed in Revision 1) and $\widetilde{M} \in \{2N, 4N, 10N\}$ or $(N=1, \widetilde{M}=5)$ (removed in Revision 2, `#issuecomment-8217137861`) have been deleted: our own discrete quasi-optimizers at $s = 1/2$ (`Table 4b`, `data/opt_1d_slurm.json`) already give peak-1 support lengths $\operatorname{diam}(\operatorname{supp}\rho_N)\|\rho_N\|_\infty \approx 4.526, 20.304, 57.820, 132.070, 1375.630$ for $N = 1, 2, 3, 4, 8$, and review `#issuecomment-8217137861` notes that solving the continuum $N=1, s=1/2$ Euler–Lagrange equation gives $\approx 7.8$. Thus those small-$\widetilde{M}$ assumptions fail (aside from $N=1, \widetilde{M}=10$, which still lacks an *a priori* proof), so those numbers were not lower bounds on the increments. Theorem 1(b) is retained solely as a **conditional parametric formula** with exact large-$\widetilde{M}$ scaling exponent $2 + 2/s + s = 6.5$ at $s = 1/2$ (verified between $\widetilde{M} = 10^4$ and $2\times 10^4$ at $N = 2, s = 1/2$ in `data/results_t1.json`, where synthetic evaluations at $\widetilde{M} \in \{10^3, 10^4\}$ exist solely as algebraic Python/Arb/C++17 regression checks, not increment bounds).
 
 ### Table 2 — Formal Dirichlet–Poincaré constant $A_*(s)$ and $\phi_*$ normalization diagnostics
 
@@ -299,6 +289,6 @@ Unit increments of the discrete lower bounds at $s = 1/2$ compared to formal $A_
 
 ### Independent cross-check, audit, and gates
 
-- **ISO C++17 (`-std=c++17 -O2 -Wall -Wextra -Werror`, 20 checks):** max relative error `T1=9.92e-16`, `T2=0.00e+00`, `T3=2.05e-10`, `T4=2.59e-15`.
+- **ISO C++17 (`-std=c++17 -O2 -Wall -Wextra -Werror`, 20 checks):** max relative error `T1=9.14e-16`, `T2=0.00e+00`, `T3=2.05e-10`, `T4=2.59e-15`.
 - **Dynamic PDF audit (`data/audit_report.json`):** `10` `checked_by_calculation` entries (`4` flagged: `AUD-03` 4-decimal rounding `1.45080` masking Pálsson's `4.84e-23` drop below $C_0 = 1.45079276$, `AUD-04` `arXiv:2612.19596v2` tightening exchange bound to $C_1 + 2.3\times 10^{-5} = 1.091840$ vs secondary `1.0935`, `AUD-05` LLS22 abstract `1.58` vs body `1.5765`, `AUD-09` HLS upper-bound looseness `+5.05%` above $\Lambda_1(1,3)$), `0` hardcoded booleans, `12` `manual_reading_only` entries.
 - **Tamper & hygiene gates:** `34/34` adversarial tamper tests rejected (including `-O` and `PYTHONOPTIMIZE=1` exit `2`, SHA-256 single-byte mutation, `TMP-33` rejecting flat-box `M_tilde <= N`, and `TMP-34` rejecting any `s=0.50` value below $\sin^4$), `manifest.json` (`28` files), `PYC_COUNT=0`, `LEAK_HITS=0`, `FORBIDDEN_EXT=0`, balanced math delimiters.

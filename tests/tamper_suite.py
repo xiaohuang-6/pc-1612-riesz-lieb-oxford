@@ -198,7 +198,7 @@ def main() -> None:
 
     # Sanity: verify clean data passes all validators too!
     check_t1_hls(t1["hls_table"])
-    check_t1_bounds(t1["bounds_1d_conditional_sample"])
+    check_t1_bounds(t1["formula_regression_checks_not_increment_bounds"])
     # Also reject flat-box M_tilde == N in extra guard
     tests.append(must_fail("TMP-33_T1_flat_box_M_eq_N_rejected", lambda: check_t1_bounds([{"N": 2, "M_tilde": 2.0, "gap_lb_float_lower": 1e-12, "eps_star": "1e-6"}])))
     # Reject s=0.5 discrete value below continuum sin^4 trial
@@ -209,7 +209,7 @@ def main() -> None:
                 assert r["minus_sin4"] > 0.0
     check_t5_beats_sin4(t5["mesh_convergence_summary"])
     tests.append(must_fail("TMP-34_T5_below_sin4_rejected", lambda: check_t5_beats_sin4([{"minus_sin4": -1e-5}])))
-    check_t1_exp(arb_mid(t1["M_tilde_scaling_exponent_s05"]["measured_between_10_and_20"]))
+    check_t1_exp(arb_mid(t1["M_tilde_scaling_exponent_s05"]["measured_between_1e4_and_2e4"]))
     check_t2_moments(t2["phi_star_normalization_table"])
     check_t2_q075(arb_mid(t2["s05_q075_exact_4_over_3pi"]))
     check_t3_hessian(t3["hessian_checks"])

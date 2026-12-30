@@ -234,44 +234,30 @@ def main() -> None:
             "gaussian_to_HLS_ratio": float((gauss_ratio / c).mid()),
         })
 
-    # Conditional 1D quantitative bounds (Theorem 1b): note h > 2R + 2w = 1 + 2w!
-    # Choose Delta = 0.5, w = 0.25, h = 2.5 (so d0_max = 1.75 < d1_worst = 2.75!).
-    # Strictly use M_tilde > N (mult in [2, 4, 10]), since M_tilde = N holds only for a flat box,
-    # which is not an optimizer. Every row is CONDITIONAL on diam(supp rho_N)*||rho_N||_inf <= M_tilde.
-    bounds_1d = []
-    for s_str in ["0.2", "0.5", "0.8"]:
-        s_a = flint.arb(s_str)
-        for N in [1, 2, 3, 4, 8]:
-            for mult in [2, 4, 10]:
-                M_tilde = flint.arb(N * mult)
-                rec = eval_explicit_1d_bound(
-                    N, s_a, M_tilde, delta_gap_frac="0.5", h_frac="2.5", w_frac="0.25"
-                )
-                rec["conditional_on"] = "diam(supp rho_N) * ||rho_N||_inf <= M_tilde (unproved a priori)"
-                bounds_1d.append(rec)
+    # Synthetic formula regression checks ONLY (NOT claimed lower bounds on Lambda_{N+1} - Lambda_N!).
+    # All small-M_tilde rows (M_tilde in {2N, 4N, 10N} and N=1, M_tilde=5) were REMOVED after review
+    # #issuecomment-8217137861 because our own discrete quasi-optimizers at s=0.5 reach peak-1 support
+    # lengths ~4.5, 20.3, 57.8, 132.1, 1375.6 for N=1,2,3,4,8 (and the review notes solving the
+    # continuum N=1, s=0.5 Euler-Lagrange equation gives ~7.8), refuting those small-M_tilde
+    # assumptions (aside from N=1, M_tilde=10, which still lacks an a priori proof).
+    # We evaluate the closed-form Theorem 1(b) formula at synthetic large parameters solely to
+    # unit-test SymPy / 80-dps Arb / ISO C++17 agreement and verify the scaling exponent 2+2/s+s.
+    formula_reg_checks = []
+    for N, s_str, M_val in [(1, "0.5", 1000), (2, "0.5", 10000), (4, "0.8", 10000)]:
+        rec = eval_explicit_1d_bound(
+            N, flint.arb(s_str), flint.arb(M_val), delta_gap_frac="0.5", h_frac="2.5", w_frac="0.25"
+        )
+        rec["is_increment_bound"] = False
+        rec["M_tilde_assumption_proved"] = False
+        rec["purpose"] = "algebraic_and_cpp_implementation_crosscheck_only"
+        formula_reg_checks.append(rec)
 
-    # Illustrative parameter optimization of the conditional formula at (N=1, s=0.5, M_tilde=5)
-    # (M_tilde=5 is strictly above the numerically observed N=1 peak-1 length ~4.35, but remains
-    # CONDITIONAL because an a priori proof of M_tilde_1 <= 5 is not supplied here.)
-    best_opt_m5 = None
-    for D_s in ["0.25", "0.5", "1.0", "2.0"]:
-        for h_s in ["2.0", "3.0", "5.0", "8.0"]:
-            for w_s in ["0.1", "0.2", "0.4"]:
-                if float(D_s) - float(w_s) <= 0.01:
-                    continue
-                if float(h_s) - 1.0 - 2.0 * float(w_s) <= 0.1:
-                    continue
-                rec = eval_explicit_1d_bound(1, flint.arb("0.5"), flint.arb(5), D_s, h_s, w_s)
-                if best_opt_m5 is None or rec["gap_lb_float_lower"] > best_opt_m5["gap_lb_float_lower"]:
-                    best_opt_m5 = rec
-    best_opt_m5["conditional_on"] = "diam(supp rho_1) * ||rho_1||_inf <= 5 (unproved a priori)"
-
-    # Check exact scaling exponent in M_tilde at fixed N=2, s=0.5:
+    # Check exact scaling exponent in M_tilde at fixed N=2, s=0.5 in the asymptotic regime:
     # var_lb ~ M_tilde^-2, delta ~ M_tilde^-2, eps_star ~ M_tilde^(-2/s), num ~ M_tilde^(-2(1+1/s)),
     # den ~ M_tilde^s => total gap_lb ~ M_tilde^(-2 - 2/s - s)!!
-    # At s = 0.5: exponent = -2 - 4 - 0.5 = -6.5! Verify dynamically!
-    b1 = flint.arb(eval_explicit_1d_bound(2, flint.arb("0.5"), flint.arb(10), "0.5", "2.5", "0.25")["gap_lb"])
-    b2 = flint.arb(eval_explicit_1d_bound(2, flint.arb("0.5"), flint.arb(20), "0.5", "2.5", "0.25")["gap_lb"])
+    # At s = 0.5: exponent = -2 - 4 - 0.5 = -6.5! Verify dynamically between 1e4 and 2e4.
+    b1 = flint.arb(eval_explicit_1d_bound(2, flint.arb("0.5"), flint.arb(10000), "0.5", "2.5", "0.25")["gap_lb"])
+    b2 = flint.arb(eval_explicit_1d_bound(2, flint.arb("0.5"), flint.arb(20000), "0.5", "2.5", "0.25")["gap_lb"])
     m_exp = (b1.log() - b2.log()) / flint.arb(2).log()
     assert abs(float(m_exp.mid()) - 6.5) < 0.01, f"Unexpected M_tilde exponent: {m_exp}"
 
@@ -293,30 +279,34 @@ def main() -> None:
     res_check = float(abs(h_t - h_closed).upper())
 
     result = {
-        "theorem": "T1_conditional_quantitative_increment_bounds",
+        "theorem": "T1_conditional_parametric_increment_bounds",
         "precision_dps": 80,
         "symbolic_checks": sym,
         "hls_table": hls_table,
-        "bounds_1d_conditional_sample": bounds_1d,
-        "illustrative_1d_N1_s05_conditional_M5": best_opt_m5,
+        "formula_regression_checks_not_increment_bounds": formula_reg_checks,
         "M_tilde_scaling_exponent_s05": {
             "theoretical": "2 + 2/s + s = 6.5",
-            "measured_between_10_and_20": arb_to_str(m_exp, 12),
+            "measured_between_1e4_and_2e4": arb_to_str(m_exp, 12),
         },
         "closed_form_arb_residual": res_check,
+        "numerical_increment_lower_bounds_claimed": False,
         "scope_note": (
-            "CONDITIONAL bounds only — NOT unconditional explicit (N, s, d) bounds on "
-            "Lambda_{N+1} - Lambda_N. General-d Theorem 1a is conditional on delta > 0 and L_nu "
-            "(no a priori bound on Var_P(H_tilde)/||f||_inf is proved); 1D Theorem 1b is "
+            "CONDITIONAL PARAMETRIC FORMULA ONLY — NO numerical lower bounds on "
+            "Lambda_{N+1} - Lambda_N are claimed. General-d Theorem 1a is conditional on delta > 0 "
+            "and L_nu (no a priori bound on Var_P(H_tilde)/||f||_inf is proved); 1D Theorem 1b is "
             "conditional on an unproved a priori bound diam(supp rho_N) * ||rho_N||_inf <= M_tilde "
-            "(with M_tilde > N strictly for any non-box density; M_tilde = N holds only for a flat "
-            "box and is excluded). All tabulated 1D values are illustrative conditional evaluations."
+            "(with M_tilde > N strictly). Prior tables assuming M_tilde in {2N, 4N, 10N} and "
+            "(N=1, M_tilde=5) were removed because our discrete quasi-optimizers at s=0.5 already "
+            "give peak-1 support lengths ~4.5, 20.3, 57.8, 132.1, 1375.6 for N=1,2,3,4,8 (and review "
+            "#issuecomment-8217137861 notes the continuum N=1, s=0.5 Euler-Lagrange solution gives "
+            "~7.8). formula_regression_checks_not_increment_bounds exists solely to cross-check "
+            "Python/Arb against ISO C++17."
         ),
     }
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
-    print(f"T1 OK -> {OUT_PATH} (M_tilde exp={float(m_exp.mid()):.6f}, cond N=1,M=5 gap_lb={best_opt_m5['gap_lb_float_lower']:.3e})")
+    print(f"T1 OK -> {OUT_PATH} (M_tilde exp={float(m_exp.mid()):.6f}, formula-only, no numeric gap_lb claimed)")
 
 
 if __name__ == "__main__":
