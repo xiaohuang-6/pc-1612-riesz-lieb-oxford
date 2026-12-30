@@ -1,0 +1,214 @@
+{
+  "note": "Variational lower bounds from piecewise-constant quantile optimization with exact analytic Hartree integrals and 8-point Gauss-Legendre pair-cost integration. Each Lambda_lower is a strict finite-resolution lower bound on Lambda_N(s, 1); discrepancies from true Lambda_N decrease as M increases.",
+  "run_count": 26,
+  "sin_s05_count": 9,
+  "sin_s05_tail": [
+    {
+      "A_star": 0.12576443036727347,
+      "N": 2,
+      "gap": 0.04074324984239541,
+      "gap_N2": 0.16297299936958165,
+      "q": 1.4196112589671914,
+      "s": 0.5
+    },
+    {
+      "A_star": 0.12576443036727347,
+      "N": 4,
+      "gap": 0.00938047258796293,
+      "gap_N2": 0.15008756140740687,
+      "q": 1.450974036221624,
+      "s": 0.5
+    },
+    {
+      "A_star": 0.12576443036727347,
+      "N": 8,
+      "gap": 0.0021775178504259696,
+      "gap_N2": 0.13936114242726205,
+      "q": 1.4581769909591609,
+      "s": 0.5
+    },
+    {
+      "A_star": 0.12576443036727347,
+      "N": 12,
+      "gap": 0.000938933144882359,
+      "gap_N2": 0.1352063728630597,
+      "q": 1.4594155756647045,
+      "s": 0.5
+    },
+    {
+      "A_star": 0.12576443036727347,
+      "N": 16,
+      "gap": 0.0005197274544717079,
+      "gap_N2": 0.13305022834475722,
+      "q": 1.4598347813551151,
+      "s": 0.5
+    },
+    {
+      "A_star": 0.12576443036727347,
+      "N": 24,
+      "gap": 0.00022738477346617714,
+      "gap_N2": 0.13097362951651803,
+      "q": 1.4601271240361207,
+      "s": 0.5
+    },
+    {
+      "A_star": 0.12576443036727347,
+      "N": 32,
+      "gap": 0.00012711848269275627,
+      "gap_N2": 0.13016932627738242,
+      "q": 1.460227390326894,
+      "s": 0.5
+    },
+    {
+      "A_star": 0.12576443036727347,
+      "N": 48,
+      "gap": 5.653816510653442e-05,
+      "gap_N2": 0.1302639324054553,
+      "q": 1.4602979706444803,
+      "s": 0.5
+    },
+    {
+      "A_star": 0.12576443036727347,
+      "N": 64,
+      "gap": 3.2177624722740106e-05,
+      "gap_N2": 0.13179955086434347,
+      "q": 1.460322331184864,
+      "s": 0.5
+    }
+  ],
+  "source_file": "data/opt_1d_slurm.json",
+  "summary_by_s": [
+    {
+      "A_star": 0.07424839,
+      "L_over_N_at_N_max": 0.63922,
+      "Lambda_N_max": 0.7329187874,
+      "N_max": 8,
+      "N_min": 1,
+      "gap_N2_at_N_max": 0.064137,
+      "gap_N2_at_N_min": 0.012056,
+      "gap_N2_over_A_star_at_N_max": 0.8638,
+      "h_L2_at_N_max": 0.17966,
+      "h_L2_at_N_min": 0.34568,
+      "neg_zeta_s": 0.7339209249,
+      "s": 0.2,
+      "strictly_monotone": true,
+      "supp_len_at_N_max": 12272.889
+    },
+    {
+      "A_star": 0.09738648,
+      "L_over_N_at_N_max": 0.56774,
+      "Lambda_N_max": 1.0089807141,
+      "N_max": 8,
+      "N_min": 1,
+      "gap_N2_at_N_max": 0.097953,
+      "gap_N2_at_N_min": 0.029337,
+      "gap_N2_over_A_star_at_N_max": 1.0058,
+      "h_L2_at_N_max": 0.09827,
+      "h_L2_at_N_min": 0.28913,
+      "neg_zeta_s": 1.0105112244,
+      "s": 0.35,
+      "strictly_monotone": true,
+      "supp_len_at_N_max": 3307.496
+    },
+    {
+      "A_star": 0.12576443,
+      "L_over_N_at_N_max": 0.52063,
+      "Lambda_N_max": 1.4597588507,
+      "N_max": 16,
+      "N_min": 1,
+      "gap_N2_at_N_max": 0.152488,
+      "gap_N2_at_N_min": 0.052078,
+      "gap_N2_over_A_star_at_N_max": 1.2125,
+      "h_L2_at_N_max": 0.03298,
+      "h_L2_at_N_min": 0.24734,
+      "neg_zeta_s": 1.4603545088,
+      "s": 0.5,
+      "strictly_monotone": true,
+      "supp_len_at_N_max": 12232.872
+    },
+    {
+      "A_star": 0.16044764,
+      "L_over_N_at_N_max": 0.51884,
+      "Lambda_N_max": 2.3046644801,
+      "N_max": 12,
+      "N_min": 1,
+      "gap_N2_at_N_max": 0.19089,
+      "gap_N2_at_N_min": 0.083927,
+      "gap_N2_over_A_star_at_N_max": 1.1897,
+      "h_L2_at_N_max": 0.03029,
+      "h_L2_at_N_min": 0.21612,
+      "neg_zeta_s": 2.3059901085,
+      "s": 0.65,
+      "strictly_monotone": true,
+      "supp_len_at_N_max": 1282.245
+    },
+    {
+      "A_star": 0.20277759,
+      "L_over_N_at_N_max": 0.51391,
+      "Lambda_N_max": 4.4358449667,
+      "N_max": 12,
+      "N_min": 1,
+      "gap_N2_at_N_max": 0.243857,
+      "gap_N2_at_N_min": 0.122924,
+      "gap_N2_over_A_star_at_N_max": 1.2026,
+      "h_L2_at_N_max": 0.02252,
+      "h_L2_at_N_min": 0.18985,
+      "neg_zeta_s": 4.4375384159,
+      "s": 0.8,
+      "strictly_monotone": true,
+      "supp_len_at_N_max": 543.712
+    }
+  ],
+  "theorem": "T5_1d_numerical_optimizer_convergence_audit",
+  "unit_increments": [
+    {
+      "N": 1,
+      "delta_Lambda": 0.0066121671,
+      "pred_Astar_diff": 0.0556862926,
+      "ratio_to_pred": 0.1187,
+      "s": 0.2
+    },
+    {
+      "N": 1,
+      "delta_Lambda": 0.0175146903,
+      "pred_Astar_diff": 0.0730398624,
+      "ratio_to_pred": 0.2398,
+      "s": 0.35
+    },
+    {
+      "N": 1,
+      "delta_Lambda": 0.0327662072,
+      "pred_Astar_diff": 0.0943233228,
+      "ratio_to_pred": 0.3474,
+      "s": 0.5
+    },
+    {
+      "N": 2,
+      "delta_Lambda": 0.008890082,
+      "pred_Astar_diff": 0.017467282,
+      "ratio_to_pred": 0.509,
+      "s": 0.5
+    },
+    {
+      "N": 3,
+      "delta_Lambda": 0.0040238517,
+      "pred_Astar_diff": 0.0061135487,
+      "ratio_to_pred": 0.6582,
+      "s": 0.5
+    },
+    {
+      "N": 1,
+      "delta_Lambda": 0.0550295276,
+      "pred_Astar_diff": 0.1203357304,
+      "ratio_to_pred": 0.4573,
+      "s": 0.65
+    },
+    {
+      "N": 1,
+      "delta_Lambda": 0.0828311784,
+      "pred_Astar_diff": 0.1520831927,
+      "ratio_to_pred": 0.5446,
+      "s": 0.8
+    }
+  ]
+}

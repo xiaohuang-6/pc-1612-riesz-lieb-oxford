@@ -1,0 +1,158 @@
+{
+  "mass_escape_sequence": [
+    {
+      "R_n": "1e1",
+      "escaped_mass": "0.3",
+      "norm_1": "1.0",
+      "norm_p": "[1.0343477413666026534 +/- 3.47e-20]",
+      "weak_limit_mass": "0.7"
+    },
+    {
+      "R_n": "1e2",
+      "escaped_mass": "0.3",
+      "norm_1": "1.0",
+      "norm_p": "[1.0109246681618610457 +/- 3.33e-20]",
+      "weak_limit_mass": "0.7"
+    },
+    {
+      "R_n": "1e4",
+      "escaped_mass": "0.3",
+      "norm_1": "1.0",
+      "norm_p": "[1.0010951453338895850 +/- 2.07e-22]",
+      "weak_limit_mass": "0.7"
+    },
+    {
+      "R_n": "1e8",
+      "escaped_mass": "0.3",
+      "norm_1": "1.0",
+      "norm_p": "[1.0000109544211503224 +/- 9.20e-21]",
+      "weak_limit_mass": "0.7"
+    },
+    {
+      "R_n": "1e12",
+      "escaped_mass": "0.3",
+      "norm_1": "1.0",
+      "norm_p": "[1.0000001095445085010 +/- 3.35e-20]",
+      "weak_limit_mass": "0.7"
+    }
+  ],
+  "phi_star_normalization_table": [
+    {
+      "I_p_over_I_1_peak1": "0.5",
+      "bulk_to_peak_ratio": "[0.0009765625000000000 +/- 1e-23]",
+      "iqr_half_peak1": "18.4932082755383238",
+      "iqr_half_unit_Lp": "0.0180597737065803943",
+      "max_finite_moment_alpha": "[0.05263157894736842 +/- 1.06e-18]",
+      "mean_diverges": true,
+      "p": 1.1,
+      "s": 0.1,
+      "tail_exponent_phi": "[1.052631578947368 +/- 4.22e-16]",
+      "unit_Lp_peak_height": "[1024.000000000000 +/- 3e-17]",
+      "variance_diverges": true
+    },
+    {
+      "I_p_over_I_1_peak1": "0.5",
+      "bulk_to_peak_ratio": "[0.03125000000000000 +/- 1e-22]",
+      "iqr_half_peak1": "1.34195405984785401",
+      "iqr_half_unit_Lp": "0.0419360643702454377",
+      "max_finite_moment_alpha": "[0.1111111111111111 +/- 1.12e-17]",
+      "mean_diverges": true,
+      "p": 1.2,
+      "s": 0.2,
+      "tail_exponent_phi": "[1.111111111111111 +/- 1.12e-16]",
+      "unit_Lp_peak_height": "[32.00000000000000 +/- 3e-19]",
+      "variance_diverges": true
+    },
+    {
+      "I_p_over_I_1_peak1": "0.5",
+      "bulk_to_peak_ratio": "[0.1380111892092265 +/- 4.23e-17]",
+      "iqr_half_peak1": "0.564593673698571007",
+      "iqr_half_unit_Lp": "0.0779202443271457944",
+      "max_finite_moment_alpha": "[0.2121212121212121 +/- 2.13e-17]",
+      "mean_diverges": true,
+      "p": 1.35,
+      "s": 0.35,
+      "tail_exponent_phi": "[1.212121212121212 +/- 1.22e-16]",
+      "unit_Lp_peak_height": "[7.245789314111253 +/- 3.73e-16]",
+      "variance_diverges": true
+    },
+    {
+      "I_p_over_I_1_peak1": "0.5",
+      "bulk_to_peak_ratio": "0.2500000000000000",
+      "iqr_half_peak1": "0.424413181578387562",
+      "iqr_half_unit_Lp": "0.106103295394596891",
+      "max_finite_moment_alpha": "[0.3333333333333333 +/- 3.34e-17]",
+      "mean_diverges": true,
+      "p": 1.5,
+      "s": 0.5,
+      "tail_exponent_phi": "[1.333333333333333 +/- 3.34e-16]",
+      "unit_Lp_peak_height": "4.000000000000000",
+      "variance_diverges": true
+    },
+    {
+      "I_p_over_I_1_peak1": "0.5",
+      "bulk_to_peak_ratio": "[0.3442523627985673 +/- 4.36e-17]",
+      "iqr_half_peak1": "0.369430528912893945",
+      "iqr_half_unit_Lp": "0.127177332468188189",
+      "max_finite_moment_alpha": "[0.4814814814814815 +/- 1.86e-17]",
+      "mean_diverges": true,
+      "p": 1.65,
+      "s": 0.65,
+      "tail_exponent_phi": "[1.481481481481481 +/- 4.82e-16]",
+      "unit_Lp_peak_height": "[2.904845712228650 +/- 8.63e-17]",
+      "variance_diverges": true
+    },
+    {
+      "I_p_over_I_1_peak1": "0.5",
+      "bulk_to_peak_ratio": "[0.4204482076268573 +/- 2.85e-17]",
+      "iqr_half_peak1": "0.340518414284678983",
+      "iqr_half_unit_Lp": "0.14317035694993291",
+      "max_finite_moment_alpha": "[0.6666666666666667 +/- 3.34e-17]",
+      "mean_diverges": true,
+      "p": 1.8,
+      "s": 0.8,
+      "tail_exponent_phi": "[1.666666666666667 +/- 3.34e-16]",
+      "unit_Lp_peak_height": "[2.378414230005442 +/- 1.34e-16]",
+      "variance_diverges": true
+    },
+    {
+      "I_p_over_I_1_peak1": "0.5",
+      "bulk_to_peak_ratio": "[0.4629373561436452 +/- 1.47e-17]",
+      "iqr_half_peak1": "0.327877256619197745",
+      "iqr_half_unit_Lp": "0.151786630318922902",
+      "max_finite_moment_alpha": "[0.8181818181818182 +/- 1.82e-17]",
+      "mean_diverges": true,
+      "p": 1.9,
+      "s": 0.9,
+      "tail_exponent_phi": "[1.818181818181818 +/- 1.82e-16]",
+      "unit_Lp_peak_height": "[2.160119477784612 +/- 3.40e-16]",
+      "variance_diverges": true
+    },
+    {
+      "I_p_over_I_1_peak1": "0.5",
+      "bulk_to_peak_ratio": "[0.4820879989712475 +/- 4.12e-17]",
+      "iqr_half_peak1": "0.322783369344217092",
+      "iqr_half_unit_Lp": "0.155609988628350744",
+      "max_finite_moment_alpha": "[0.9047619047619048 +/- 3.81e-17]",
+      "mean_diverges": true,
+      "p": 1.95,
+      "s": 0.95,
+      "tail_exponent_phi": "[1.904761904761905 +/- 2.39e-16]",
+      "unit_Lp_peak_height": "[2.074310088892384 +/- 2.78e-17]",
+      "variance_diverges": true
+    }
+  ],
+  "precision_dps": 80,
+  "recommended_normalization": "Median centering b_N = Q_N(N/2) (since first moment and variance diverge for phi_* for all 0 < s < 1), paired with L^p length normalization int f_N^p = 1 (equivalently a_N = (N / rho_bar_N)^{1/d}) in the weak-L^p topology supplemented by L^1 tightness (or quantile-function convergence in H^1(0,1) for h_N(u) = (rho_N(Q_N(Nu))/rho_max)^{s/2}).",
+  "s05_q075_err": 5.0356702326704963e-20,
+  "s05_q075_exact_4_over_3pi": "[0.424413181578387562050357 +/- 2.98e-25]",
+  "symbolic_checks": {
+    "A_half_derivative_verified": true,
+    "a_N_equivalence": "a_N = (N^p / L(rho_N))^(1/s) = (N / rho_bar_N)^(1/d)",
+    "f_N_eq_rho_tilde_at_N1d": "f_N(x) = rho_tilde(N^(1/d) * x)",
+    "mass_escape_counterexample_Lp": "1 + lambda^p * R_n^(-s) -> 1 while weak limit mass is 1 - lambda < 1",
+    "phi_star_moment_threshold": "s/(2-s) in (0, 1)",
+    "phi_star_tail_exponent": "2/(2-s)"
+  },
+  "theorem": "T2_normalization_topology_and_moment_divergence"
+}

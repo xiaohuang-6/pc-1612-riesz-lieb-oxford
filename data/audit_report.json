@@ -1,0 +1,204 @@
+{
+  "audit": "PC-1612_dynamic_primary_source_pdf_audit",
+  "checked_by_calculation": [
+    {
+      "abs_diff": 7.241385177492e-06,
+      "claim": "Ion-sphere value C_0 = (9/10)*(4*pi/3)^(1/3) rounded to 1.4508",
+      "computed_value": 1.4507927586148226,
+      "flagged": false,
+      "id": "AUD-01",
+      "note": "Exact 80-dps value is 1.45079297...; rounded upper bound 1.45080 exceeds C_0 by 7.03e-6 >> delta.",
+      "printed_value": 1.4508,
+      "rel_diff": 4.991304919694e-06,
+      "source": "arXiv:2612.12980v1 (Palsson 2026), p. 1 & Fig. 1",
+      "status": "within_tolerance",
+      "tolerance_abs": 5e-05
+    },
+    {
+      "abs_diff": 3.804138517733e-05,
+      "claim": "Gap C_0 - C_BCC printed as 0.0066 (and 'within 0.5%' of crystal value)",
+      "computed_value": 0.006561958614822672,
+      "flagged": false,
+      "id": "AUD-02",
+      "note": "Exact C_0 - 1.4442308 = 0.00656196 (0.4544% above BCC, < 0.5%).",
+      "printed_value": 0.0066,
+      "rel_diff": 0.005763846238989,
+      "source": "arXiv:2612.12980v1 Fig. 1 inset & abstract",
+      "status": "within_tolerance",
+      "tolerance_abs": 5e-05
+    },
+    {
+      "abs_diff": 7.241385177492e-06,
+      "claim": "Printed delta > 4.83597e-23 below C_0 compared against 4-decimal rounded 1.45080",
+      "computed_value": 1.4507927586148226,
+      "flagged": true,
+      "id": "AUD-03",
+      "note": "FLAGGED rounding visibility: 1.45080 rounds UP above C_0 itself, masking the 4.84e-23 strict drop below C_0.",
+      "printed_value": 1.4508,
+      "rel_diff": 4.991304919694e-06,
+      "source": "arXiv:2612.12980v1 Fig. 1 vs abstract",
+      "status": "flagged_discrepancy",
+      "tolerance_abs": 1e-06
+    },
+    {
+      "abs_diff": 0.00166,
+      "claim": "v2 exchange upper bound C_1 + 2.3e-5 vs secondary v1 citation 1.0935",
+      "computed_value": 1.0918400000000001,
+      "flagged": true,
+      "id": "AUD-04",
+      "note": "FLAGGED version shift: arXiv:2612.19596v2 (15 Dec 2026) tightens the gap above C_1=1.091817 to delta=2.3e-5 (1.091840), far sharper than 1.0935.",
+      "printed_value": 1.0935,
+      "rel_diff": 0.001518061271147,
+      "source": "arXiv:2612.19596v2 (Li 2026), Eq. (1)-(2)",
+      "status": "flagged_discrepancy",
+      "tolerance_abs": 0.0001
+    },
+    {
+      "abs_diff": 0.0035,
+      "claim": "Indirect bound printed as 1.58 in abstract vs 1.5765 in body / Palsson Fig. 1",
+      "computed_value": 1.5765,
+      "flagged": true,
+      "id": "AUD-05",
+      "note": "FLAGGED rounding: abstract rounds 1.5765 upward by +0.0035 (+0.22%) to 1.58.",
+      "printed_value": 1.58,
+      "rel_diff": 0.002215189873418,
+      "source": "arXiv:2203.12473v3 (LLS 2022), abstract vs body",
+      "status": "flagged_discrepancy",
+      "tolerance_abs": 0.001
+    },
+    {
+      "abs_diff": 0.0,
+      "claim": "Appendix A scaling identity 1 + 1/p' == 1/r_0 + 1/p at (d=3, s=1)",
+      "computed_value": 1.25,
+      "flagged": false,
+      "id": "AUD-06",
+      "note": "Exact identity verified at 80 dps for r_0 = (d+s)/(2s) and p = 1+s/d.",
+      "printed_value": 1.25,
+      "rel_diff": 0.0,
+      "source": "arXiv:2608.17155v1 (Rosenzweig 2026), Sec. 1.2 & Appendix A",
+      "status": "within_tolerance",
+      "tolerance_abs": 1e-12
+    },
+    {
+      "abs_diff": 0.0,
+      "claim": "Young exponent identity kappa = d/q - s == s(d-s)/(d+s) at (d=3, s=1)",
+      "computed_value": 0.5,
+      "flagged": false,
+      "id": "AUD-07",
+      "note": "Exact exponent verified; PCR-9312 H=2d+3=9 > 2s+1=6.98 margin holds, but #9312 gives no closed (N,s,d) increment bound.",
+      "printed_value": 0.5,
+      "rel_diff": 0.0,
+      "source": "OpenRSI #9312 / PCR-9312 (Kuang 2026), Sec. 1",
+      "status": "within_tolerance",
+      "tolerance_abs": 1e-12
+    },
+    {
+      "abs_diff": 0.0,
+      "claim": "Factor-2 convention C_* = 2 * Lambda_1(1, 3) from Hartree 1/2 factor",
+      "computed_value": 2.183634,
+      "flagged": false,
+      "id": "AUD-08",
+      "note": "Exact factor-2 conversion matches PC-9149 (#4048) C_LO = 2*c_LO convention vs Rosenzweig/PC-1612 c_LO.",
+      "printed_value": 2.183634,
+      "rel_diff": 0.0,
+      "source": "arXiv:2608.17155v1 vs arXiv:1610.00939v1 (CCH17)",
+      "status": "within_tolerance",
+      "tolerance_abs": 1e-12
+    },
+    {
+      "abs_diff": 0.0551883517708,
+      "claim": "Sharp HLS 0.5*C_HLS(1,3) upper bound vs Lambda_1(1,3)=1.091817",
+      "computed_value": 1.1470053517707994,
+      "flagged": true,
+      "id": "AUD-09",
+      "note": "FLAGGED looseness (expected upper bound): 0.5*C_HLS(1,3)=1.147005 sits +5.05% above Lambda_1(1,3); in 1D s=0.5, 0.5*C_HLS=1.479338 is only +1.30% above -zeta(0.5).",
+      "printed_value": 1.091817,
+      "rel_diff": 0.05054725450401,
+      "source": "Lieb (1983) Ann. Math. 118, 349 vs Lambda_1(1,3) & 1D UEG",
+      "status": "flagged_discrepancy",
+      "tolerance_abs": 0.001
+    },
+    {
+      "abs_diff": 0.00243414471511,
+      "claim": "Fraction of excess above C_BCC closed going from Li (1.5342) to Palsson (1.45080)",
+      "computed_value": 92.69756585528489,
+      "flagged": false,
+      "id": "AUD-10",
+      "note": "Computed reduction of (C_upper - 1.44423) from 0.08997 to 0.00657 is 92.70%.",
+      "printed_value": 92.7,
+      "rel_diff": 2.625830329137e-05,
+      "source": "arXiv:2612.12980v1 Fig. 1 historical chain",
+      "status": "within_tolerance",
+      "tolerance_abs": 0.5
+    }
+  ],
+  "manual_reading_only": [
+    {
+      "id": "MAN-01",
+      "note": "Card source. Theorem 1.1 proves attainment and strict monotonicity Lambda_1 < Lambda_2 < ... for all d>=1, 0<s<d. Section 7.2 states the gap is qualitative and asks for uniform estimates and large-N profile/UEG limits. Visually inspected pages 1, 19, 20.",
+      "source": "arXiv:2608.17155v1 (Rosenzweig, 17 Aug 2026)"
+    },
+    {
+      "id": "MAN-02",
+      "note": "Proves every fixed-N minimizer of the Riesz Lieb-Oxford bound (if any) is compactly supported for all 0<s<d. Visually inspected page 1.",
+      "source": "arXiv:2607.11440v1 (Di Marino & Lelotte, 13 Jul 2026)"
+    },
+    {
+      "id": "MAN-03",
+      "note": "Proves quantum equality e^hbar_Jel(rho_0) = e^hbar_UEG(rho_0) in 3D, extending classical equality. Visually inspected page 1.",
+      "source": "arXiv:2610.20910v1 (Csirik, 14 Oct 2026)"
+    },
+    {
+      "id": "MAN-04",
+      "note": "Establishes equality of classical Jellium and UEG next-order terms for Riesz s in [d-2, d) and continuity of e_UEG(s,d) in s in (0, d). Visually inspected page 1.",
+      "source": "arXiv:1707.07664v5 (Cotar & Petrache, 31 Mar 2019)"
+    },
+    {
+      "id": "MAN-05",
+      "note": "Defines the classical and quantum UEG rigorously and links UEG to slowly varying DFT limits. Crossref DOI 10.5802/jep.64 verified.",
+      "source": "arXiv:1705.10676v2 (Lewin, Lieb & Seiringer, 16 Nov 2017; JEP 5, 79-116)"
+    },
+    {
+      "id": "MAN-06",
+      "note": "Floating Wigner crystal with melted boundary proves equivalence of Jellium, UEG, and periodic boundary energies. Crossref DOI 10.1103/PhysRevB.100.035127 verified.",
+      "source": "arXiv:1905.09138v3 (Lewin, Lieb & Seiringer, 23 Jul 2019; PRB 100, 035127)"
+    },
+    {
+      "id": "MAN-07",
+      "note": "SCE reformulation of fixed-N Lieb-Oxford bound; reports uniform density is non-optimal for N<=60 in 3D. Crossref DOI 10.1080/00268976.2015.1136440 verified.",
+      "source": "arXiv:1508.01715v3 (Seidl, Vuckovic & Gori-Giorgi, 18 Dec 2015; Mol. Phys. 114, 1076-1085)"
+    },
+    {
+      "id": "MAN-08",
+      "note": "Survey of multimarginal optimal transport with repulsive costs and DFT connection.",
+      "source": "arXiv:1506.04565v2 (Di Marino, Gerolin & Nenna, 1 Dec 2015)"
+    },
+    {
+      "id": "MAN-09",
+      "note": "Base case N=1 attainment, radial monotonicity, and compact support across 0<s<d.",
+      "source": "arXiv:1610.00939v1 (Calvez, Carrillo & Hoffmann, 4 Oct 2016; Nonlinear Anal. 159, 85-128)"
+    },
+    {
+      "id": "MAN-10",
+      "note": "Exact 1D repulsive multimarginal optimal transport quantile map X_j = Q(j+U). Crossref DOI 10.4153/cjm-2014-011-x verified.",
+      "source": "Colombo, De Pascale & Di Marino (2015), Canad. J. Math. 67, 350-368"
+    },
+    {
+      "id": "MAN-11",
+      "note": "PCR-9312 supplies a computable non-explicit algorithm for Lambda_{N+1}-Lambda_N > 0 (cited and built past). PC-1611 #11093 proves global semiconvexity/Lipschitzness and 1D single-interval support with N-1 positive derivative jumps.",
+      "source": "OpenRSI PC-1612 #9312 (PCR-9312, Kuang, accepted 2026-12-27) & PC-1611 #11093 (Qian, accepted 2026-12)"
+    },
+    {
+      "id": "MAN-12",
+      "note": "PC-1610 certifies 3D N=2 non-monotonicity and shell bounds; PC-9149 (#3845 endpoint asymptotics, #4048 universal upper bounds) uses C_LO = 2*c_LO. Classic DOIs verified via Crossref API.",
+      "source": "OpenRSI PC-1610 (#201, #531) & PC-9149 (#3845, #4048) & Crossref classics (Lieb79, LO81, Lieb83, CH99, CDMS19, LLS22)"
+    }
+  ],
+  "precision_dps": 80,
+  "summary": {
+    "checked_by_calculation_count": 10,
+    "flagged_count": 4,
+    "hardcoded_booleans": 0,
+    "manual_reading_only_count": 12
+  }
+}

@@ -1,0 +1,347 @@
+{
+  "coulomb_3d_benchmarks": {
+    "C0_3d_exact": "[1.450792758614822676645270162 +/- 2.47e-29]",
+    "C0_minus_CBCC": "[0.006561958614822677 +/- 3.55e-19]",
+    "C_BCC_quoted_2612_12980": "1.4442308",
+    "historical_upper_bounds_from_2612_12980_fig1": {
+      "Chan_Handy_1999": 1.6358,
+      "Lewin_Lieb_Seiringer_2022": 1.5765,
+      "Li_2026": 1.5342,
+      "Lieb_Oxford_1981": 1.68,
+      "Palsson_2026_upper_rounded": 1.4508
+    },
+    "rel_gap_pct": "[0.454356645408 +/- 4.47e-13]"
+  },
+  "flat_box_rows": [
+    {
+      "N": 2,
+      "err_after_k1": "0.0001023216208",
+      "err_after_k2": "6.497199569e-6",
+      "gap_below_ueg": "0.0248229203183904",
+      "k2_improvement_factor": 15.74857286769362,
+      "quotient": "0.709098004577950193244819",
+      "s": 0.2
+    },
+    {
+      "N": 5,
+      "err_after_k1": "5.735320045e-6",
+      "err_after_k2": "6.291726439e-8",
+      "gap_below_ueg": "0.01232348979270434",
+      "k2_improvement_factor": 91.15653868727877,
+      "quotient": "0.721597435103636253051743",
+      "s": 0.2
+    },
+    {
+      "N": 10,
+      "err_after_k1": "6.29207953e-7",
+      "err_after_k2": "1.749391478e-9",
+      "gap_below_ueg": "0.00694135910426184",
+      "k2_improvement_factor": 359.67246958240224,
+      "quotient": "0.726979565792078752469616",
+      "s": 0.2
+    },
+    {
+      "N": 20,
+      "err_after_k1": "6.861217223e-8",
+      "err_after_k2": "4.786173145e-11",
+      "gap_below_ueg": "0.00381075469710637",
+      "k2_improvement_factor": 1433.5497306059412,
+      "quotient": "0.730110170199234221931475",
+      "s": 0.2
+    },
+    {
+      "N": 50,
+      "err_after_k1": "3.658031724e-9",
+      "err_after_k2": "4.086912716e-13",
+      "gap_below_ueg": "0.001677570124881603",
+      "k2_improvement_factor": 8950.599092008459,
+      "quotient": "0.732243354771458989162287",
+      "s": 0.2
+    },
+    {
+      "N": 100,
+      "err_after_k1": "3.980960497e-10",
+      "err_after_k2": "1.112087411e-14",
+      "gap_below_ueg": "0.0008881151993325134",
+      "k2_improvement_factor": 35797.19056263139,
+      "quotient": "0.733032809697008078850824",
+      "s": 0.2
+    },
+    {
+      "N": 2,
+      "err_after_k1": "0.0002560957062",
+      "err_after_k2": "2.011788018e-5",
+      "gap_below_ueg": "0.07473642564546008",
+      "k2_improvement_factor": 12.72975601540804,
+      "quotient": "1.38561808316412673173558",
+      "s": 0.5
+    },
+    {
+      "N": 5,
+      "err_after_k1": "1.103012717e-5",
+      "err_after_k2": "1.502127131e-7",
+      "gap_below_ueg": "0.03413471519764604",
+      "k2_improvement_factor": 73.4300509499055,
+      "quotient": "1.42621979361194077476807",
+      "s": 0.5
+    },
+    {
+      "N": 10,
+      "err_after_k1": "9.848097424e-7",
+      "err_after_k2": "3.402026421e-9",
+      "gap_below_ueg": "0.01815437592400419",
+      "k2_improvement_factor": 289.4773938795571,
+      "quotient": "1.4422001328855826245296",
+      "s": 0.5
+    },
+    {
+      "N": 20,
+      "err_after_k1": "8.727074739e-8",
+      "err_after_k2": "7.565797715e-11",
+      "gap_below_ueg": "0.00946270352899021",
+      "k2_improvement_factor": 1153.4903612066394,
+      "quotient": "1.45089180528059660302922",
+      "s": 0.5
+    },
+    {
+      "N": 50,
+      "err_after_k1": "3.53504303e-9",
+      "err_after_k2": "4.908763359e-13",
+      "gap_below_ueg": "0.003922025774194605",
+      "k2_improvement_factor": 7201.494085730127,
+      "quotient": "1.45643248303539220781375",
+      "s": 0.5
+    },
+    {
+      "N": 100,
+      "err_after_k1": "3.124891502e-10",
+      "err_after_k2": "1.084975465e-14",
+      "gap_below_ueg": "0.001995529228929363",
+      "k2_improvement_factor": 28801.494621285983,
+      "quotient": "1.45835897958065745031731",
+      "s": 0.5
+    },
+    {
+      "N": 2,
+      "err_after_k1": "0.0003933455045",
+      "err_after_k2": "3.74163786e-5",
+      "gap_below_ueg": "0.1512952700745713",
+      "k2_improvement_factor": 10.512655665420635,
+      "quotient": "4.28624314582097919499428",
+      "s": 0.8
+    },
+    {
+      "N": 5,
+      "err_after_k1": "1.302987885e-5",
+      "err_after_k2": "2.155258959e-7",
+      "gap_below_ueg": "0.06534718712697953",
+      "k2_improvement_factor": 60.45621013214135,
+      "quotient": "4.37219122876857094315475",
+      "s": 0.8
+    },
+    {
+      "N": 10,
+      "err_after_k1": "9.469593191e-7",
+      "err_after_k2": "3.976596385e-9",
+      "gap_below_ueg": "0.03364683069209958",
+      "k2_improvement_factor": 238.13312374323021,
+      "quotient": "4.40389158520345089467061",
+      "s": 0.8
+    },
+    {
+      "N": 20,
+      "err_after_k1": "6.819926841e-8",
+      "err_after_k2": "7.188920257e-11",
+      "gap_below_ueg": "0.01710409802022035",
+      "k2_improvement_factor": 948.6719280317741,
+      "quotient": "4.420434317875330120835",
+      "s": 0.8
+    },
+    {
+      "N": 50,
+      "err_after_k1": "2.098900779e-9",
+      "err_after_k2": "3.544027844e-13",
+      "gap_below_ueg": "0.00692043690593751",
+      "k2_improvement_factor": 5922.359731665769,
+      "quotient": "4.43061797898961296181468",
+      "s": 0.8
+    },
+    {
+      "N": 100,
+      "err_after_k1": "1.507068231e-10",
+      "err_after_k2": "6.362825679e-15",
+      "gap_below_ueg": "0.003475730569760718",
+      "k2_improvement_factor": 23685.518143291618,
+      "quotient": "4.43406268532578975393832",
+      "s": 0.8
+    }
+  ],
+  "ion_sphere_1d": [
+    {
+      "C0_1d": "0.54994148528512071983",
+      "excess_C0_minus_ueg": "0.001354936712074693",
+      "neg_zeta_s": "0.54858654857304602708",
+      "rel_excess_pct": "0.24698686",
+      "s": 0.05
+    },
+    {
+      "C0_1d": "0.60606408118067661521",
+      "excess_C0_minus_ueg": "0.0030265613244349",
+      "neg_zeta_s": "0.60303751985624171525",
+      "rel_excess_pct": "0.50188607",
+      "s": 0.1
+    },
+    {
+      "C0_1d": "0.74142849930184931405",
+      "excess_C0_minus_ueg": "0.007507574405508722",
+      "neg_zeta_s": "0.73392092489634059224",
+      "rel_excess_pct": "1.0229405",
+      "s": 0.2
+    },
+    {
+      "C0_1d": "1.0284615711671632048",
+      "excess_C0_minus_ueg": "0.01795034672957178",
+      "neg_zeta_s": "1.010511224437591426",
+      "rel_excess_pct": "1.7763629",
+      "s": 0.35
+    },
+    {
+      "C0_1d": "1.4950937914128567643",
+      "excess_C0_minus_ueg": "0.03473928260326995",
+      "neg_zeta_s": "1.4603545088095868129",
+      "rel_excess_pct": "2.3788253",
+      "s": 0.5
+    },
+    {
+      "C0_1d": "2.3669355858650306592",
+      "excess_C0_minus_ueg": "0.06094547732265452",
+      "neg_zeta_s": "2.3059901085423761396",
+      "rel_excess_pct": "2.6429202",
+      "s": 0.65
+    },
+    {
+      "C0_1d": "4.5388389662945747247",
+      "excess_C0_minus_ueg": "0.1013005503990243",
+      "neg_zeta_s": "4.4375384158955504719",
+      "rel_excess_pct": "2.2828095",
+      "s": 0.8
+    },
+    {
+      "C0_1d": "9.5697507398270574105",
+      "excess_C0_minus_ueg": "0.139636720424805",
+      "neg_zeta_s": "9.4301140194022523723",
+      "rel_excess_pct": "1.4807533",
+      "s": 0.9
+    },
+    {
+      "C0_1d": "19.589834109374774424",
+      "excess_C0_minus_ueg": "0.1633969124439753",
+      "neg_zeta_s": "19.426437196930799171",
+      "rel_excess_pct": "0.84110592",
+      "s": 0.95
+    },
+    {
+      "C0_1d": "99.608598097308170406",
+      "excess_C0_minus_ueg": "0.1850851195799822",
+      "neg_zeta_s": "99.423512977728188249",
+      "rel_excess_pct": "0.1861583",
+      "s": 0.99
+    }
+  ],
+  "periodic_1cell_nonperturbative_scan": [
+    {
+      "cosine_a1_excess": -0.0086447187,
+      "neg_zeta_s": 0.7339209249,
+      "s": 0.2,
+      "square_wave_excess_ub": [
+        {
+          "excess_ub_over_ueg": -0.01086709,
+          "w": 0.9
+        },
+        {
+          "excess_ub_over_ueg": -0.02447998,
+          "w": 0.7
+        },
+        {
+          "excess_ub_over_ueg": -0.03268644,
+          "w": 0.5
+        },
+        {
+          "excess_ub_over_ueg": -0.03733456,
+          "w": 0.3
+        },
+        {
+          "excess_ub_over_ueg": -0.039288,
+          "w": 0.1
+        }
+      ]
+    },
+    {
+      "cosine_a1_excess": -0.0355598465,
+      "neg_zeta_s": 1.4603545088,
+      "s": 0.5,
+      "square_wave_excess_ub": [
+        {
+          "excess_ub_over_ueg": -0.04265178,
+          "w": 0.9
+        },
+        {
+          "excess_ub_over_ueg": -0.08767777,
+          "w": 0.7
+        },
+        {
+          "excess_ub_over_ueg": -0.11124534,
+          "w": 0.5
+        },
+        {
+          "excess_ub_over_ueg": -0.12279883,
+          "w": 0.3
+        },
+        {
+          "excess_ub_over_ueg": -0.12675241,
+          "w": 0.1
+        }
+      ]
+    },
+    {
+      "cosine_a1_excess": -0.0863134418,
+      "neg_zeta_s": 4.4375384159,
+      "s": 0.8,
+      "square_wave_excess_ub": [
+        {
+          "excess_ub_over_ueg": -0.1107013,
+          "w": 0.9
+        },
+        {
+          "excess_ub_over_ueg": -0.20502297,
+          "w": 0.7
+        },
+        {
+          "excess_ub_over_ueg": -0.24754446,
+          "w": 0.5
+        },
+        {
+          "excess_ub_over_ueg": -0.26554839,
+          "w": 0.3
+        },
+        {
+          "excess_ub_over_ueg": -0.27048657,
+          "w": 0.1
+        }
+      ]
+    }
+  ],
+  "precision_dps": 80,
+  "scope_note": "All tested 1-periodic profiles lie strictly below -zeta(s) (with rigorous tail bounds for the square wave). Proving the global inequality c_LO(s,1) = -zeta(s) over all aperiodic/finite-N densities remains open.",
+  "symbolic_checks": {
+    "C0_1d_formula": "(2^s*(2-s)-1)/((1-s)*(2-s))",
+    "C0_3d_formula": "(9/10)*(4*pi/3)^(1/3)",
+    "N2s_and_N1s_cancellation": true,
+    "bernoulli_coeffs": {
+      "k=1": "1/12",
+      "k=2": "s*(-s - 1)/240",
+      "k=3": "s*(s**3 + 6*s**2 + 11*s + 6)/6048"
+    }
+  },
+  "theorem": "T4_flat_box_euler_maclaurin_ion_sphere_and_periodic_scan"
+}
