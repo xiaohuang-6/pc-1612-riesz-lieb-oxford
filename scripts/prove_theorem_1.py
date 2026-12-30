@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Theorem 1: Explicit quantitative lower bounds on Lambda_{N+1}(s,d) - Lambda_N(s,d).
+"""Theorem 1 (CONDITIONAL): Conditional quantitative lower bounds on Lambda_{N+1}(s,d) - Lambda_N(s,d).
 
 Covers:
-  (1a) General d >= 1, 0 < s < d: explicit Rosenzweig (arXiv:2608.17155, Prop. 6.4)
-       quantification using Lieb's (1983) sharp HLS constant, taking R_far -> inf first
-       and optimizing the mixing weight eps in (0, 1).
-  (1b) Exact 1D (d = 1, 0 < s < 1) co-monotone specialization via Colombo-De Pascale-
-       Di Marino (2015), giving a zero-hidden-constant explicit lower bound in terms of
-       (N, s, M_tilde) where M_tilde = diam(supp rho_N) * ||rho_N||_inf >= N.
-  (1c) Quantitative comparison with N -> N+1 asymptotic gap ~ 2 A_*(s) / N^3 and an
-       explicit numerical check of the optimal non-product coupling formula.
+  (1a) General d >= 1, 0 < s < d: conditional quantification of Rosenzweig (arXiv:2608.17155,
+       Prop. 6.4) using Lieb's (1983) sharp HLS constant, taking R_far -> inf first and
+       optimizing the mixing weight eps in (0, 1). Explicit in (N, s, d, delta, L_nu) —
+       CONDITIONAL on delta > 0 and L_nu, for which no a priori optimizer-independent bound
+       is proved here.
+  (1b) 1D (d = 1, 0 < s < 1) co-monotone specialization via Colombo-De Pascale-Di Marino (2015),
+       giving a zero-hidden-constant lower bound CONDITIONAL on an a priori upper bound
+       diam(supp rho_N) * ||rho_N||_inf <= M_tilde (note M_tilde > N strictly for any
+       non-box density; M_tilde = N holds only for a flat box, which is not an optimizer).
+  (1c) Scaling check in M_tilde (exponent 2 + 2/s + s = 6.5 at s = 1/2).
 
 All checks enforce Python assertion execution (-O and PYTHONOPTIMIZE!=0 exit with 2).
 """
@@ -232,21 +234,26 @@ def main() -> None:
             "gaussian_to_HLS_ratio": float((gauss_ratio / c).mid()),
         })
 
-    # Explicit 1D quantitative bounds (Theorem 1b): note h > 2R + 2w = 1 + 2w!
-    # Choose Delta = 0.5, w = 0.25, h = 2.5 (so d0_max = 1.75 < d1_worst = 2.75!)
+    # Conditional 1D quantitative bounds (Theorem 1b): note h > 2R + 2w = 1 + 2w!
+    # Choose Delta = 0.5, w = 0.25, h = 2.5 (so d0_max = 1.75 < d1_worst = 2.75!).
+    # Strictly use M_tilde > N (mult in [2, 4, 10]), since M_tilde = N holds only for a flat box,
+    # which is not an optimizer. Every row is CONDITIONAL on diam(supp rho_N)*||rho_N||_inf <= M_tilde.
     bounds_1d = []
     for s_str in ["0.2", "0.5", "0.8"]:
         s_a = flint.arb(s_str)
         for N in [1, 2, 3, 4, 8]:
-            for mult in [1, 2, 4]:
+            for mult in [2, 4, 10]:
                 M_tilde = flint.arb(N * mult)
                 rec = eval_explicit_1d_bound(
                     N, s_a, M_tilde, delta_gap_frac="0.5", h_frac="2.5", w_frac="0.25"
                 )
+                rec["conditional_on"] = "diam(supp rho_N) * ||rho_N||_inf <= M_tilde (unproved a priori)"
                 bounds_1d.append(rec)
 
-    # Also test a tighter optimized (Delta, h, w) choice for (N=1, s=0.5, M_tilde=2)
-    best_opt = None
+    # Illustrative parameter optimization of the conditional formula at (N=1, s=0.5, M_tilde=5)
+    # (M_tilde=5 is strictly above the numerically observed N=1 peak-1 length ~4.35, but remains
+    # CONDITIONAL because an a priori proof of M_tilde_1 <= 5 is not supplied here.)
+    best_opt_m5 = None
     for D_s in ["0.25", "0.5", "1.0", "2.0"]:
         for h_s in ["2.0", "3.0", "5.0", "8.0"]:
             for w_s in ["0.1", "0.2", "0.4"]:
@@ -254,9 +261,10 @@ def main() -> None:
                     continue
                 if float(h_s) - 1.0 - 2.0 * float(w_s) <= 0.1:
                     continue
-                rec = eval_explicit_1d_bound(1, flint.arb("0.5"), flint.arb(2), D_s, h_s, w_s)
-                if best_opt is None or rec["gap_lb_float_lower"] > best_opt["gap_lb_float_lower"]:
-                    best_opt = rec
+                rec = eval_explicit_1d_bound(1, flint.arb("0.5"), flint.arb(5), D_s, h_s, w_s)
+                if best_opt_m5 is None or rec["gap_lb_float_lower"] > best_opt_m5["gap_lb_float_lower"]:
+                    best_opt_m5 = rec
+    best_opt_m5["conditional_on"] = "diam(supp rho_1) * ||rho_1||_inf <= 5 (unproved a priori)"
 
     # Check exact scaling exponent in M_tilde at fixed N=2, s=0.5:
     # var_lb ~ M_tilde^-2, delta ~ M_tilde^-2, eps_star ~ M_tilde^(-2/s), num ~ M_tilde^(-2(1+1/s)),
@@ -285,28 +293,30 @@ def main() -> None:
     res_check = float(abs(h_t - h_closed).upper())
 
     result = {
-        "theorem": "T1_quantitative_increment_bounds",
+        "theorem": "T1_conditional_quantitative_increment_bounds",
         "precision_dps": 80,
         "symbolic_checks": sym,
         "hls_table": hls_table,
-        "bounds_1d_sample": bounds_1d,
-        "best_1d_N1_s05_M2": best_opt,
+        "bounds_1d_conditional_sample": bounds_1d,
+        "illustrative_1d_N1_s05_conditional_M5": best_opt_m5,
         "M_tilde_scaling_exponent_s05": {
             "theoretical": "2 + 2/s + s = 6.5",
             "measured_between_10_and_20": arb_to_str(m_exp, 12),
         },
         "closed_form_arb_residual": res_check,
         "scope_note": (
-            "General-d Theorem 1a is explicit in (N, s, d, R, Var_P(H_tilde), L_nu) and "
-            "1D Theorem 1b is explicit in (N, s, M_tilde) with zero hidden constants, "
-            "where M_tilde = diam(supp rho_N) * ||rho_N||_inf >= N. Removing M_tilde "
-            "(an a priori optimizer-independent diameter/peak bound) remains open."
+            "CONDITIONAL bounds only — NOT unconditional explicit (N, s, d) bounds on "
+            "Lambda_{N+1} - Lambda_N. General-d Theorem 1a is conditional on delta > 0 and L_nu "
+            "(no a priori bound on Var_P(H_tilde)/||f||_inf is proved); 1D Theorem 1b is "
+            "conditional on an unproved a priori bound diam(supp rho_N) * ||rho_N||_inf <= M_tilde "
+            "(with M_tilde > N strictly for any non-box density; M_tilde = N holds only for a flat "
+            "box and is excluded). All tabulated 1D values are illustrative conditional evaluations."
         ),
     }
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
-    print(f"T1 OK -> {OUT_PATH} (M_tilde exp={float(m_exp.mid()):.6f}, best N=1 gap_lb={best_opt['gap_lb_float_lower']:.3e})")
+    print(f"T1 OK -> {OUT_PATH} (M_tilde exp={float(m_exp.mid()):.6f}, cond N=1,M=5 gap_lb={best_opt_m5['gap_lb_float_lower']:.3e})")
 
 
 if __name__ == "__main__":

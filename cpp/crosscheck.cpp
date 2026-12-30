@@ -168,10 +168,10 @@ int main() {
     auto gl24 = make_gauss_legendre(24);
     auto gl32 = make_gauss_legendre(32);
 
-    // T1 checks
+    // T1 checks (strictly M_tilde > N; M_tilde = N holds only for a flat box, not an optimizer!)
     double hls_31 = c_hls(1.0, 3.0);
     double hls_15 = c_hls(0.5, 1.0);
-    double gap_1d_1 = t1_explicit_1d(1, 0.5, 1.0, 0.5, 2.5, 0.25);
+    double gap_1d_1 = t1_explicit_1d(1, 0.5, 2.0, 0.5, 2.5, 0.25);
     double gap_1d_2 = t1_explicit_1d(2, 0.5, 4.0, 0.5, 2.5, 0.25);
     double gap_1d_4 = t1_explicit_1d(4, 0.8, 8.0, 0.5, 2.5, 0.25);
 
@@ -206,7 +206,7 @@ int main() {
               << "{\n"
               << "  \"t1_c_hls_d3_s1\": " << hls_31 << ",\n"
               << "  \"t1_c_hls_d1_s05\": " << hls_15 << ",\n"
-              << "  \"t1_gap_1d_N1_s05_M1\": " << gap_1d_1 << ",\n"
+              << "  \"t1_gap_1d_N1_s05_M2\": " << gap_1d_1 << ",\n"
               << "  \"t1_gap_1d_N2_s05_M4\": " << gap_1d_2 << ",\n"
               << "  \"t1_gap_1d_N4_s08_M8\": " << gap_1d_4 << ",\n"
               << "  \"t2_q075_s05\": " << q075_s05 << ",\n"

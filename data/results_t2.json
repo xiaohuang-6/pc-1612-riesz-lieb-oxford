@@ -1,4 +1,5 @@
 {
+  "candidate_normalization_note": "Properties (2a)-(2b) hold unconditionally for all d >= 1. Property (2c) applies specifically to the formal candidate profile phi_* of Formal Asymptotic Derivation 3(c): its first moment and variance diverge for all 0 < s < 1, so if a sequence converges to phi_*, mean/variance centering fails and median centering b_N = Q_N(N/2) with L^p length normalization int f_N^p = 1 (or quantile-space H^1 convergence of h_N) is a natural candidate. Because convergence rho_N -> phi_* is NOT proved, this does NOT force median centering for the true fixed-N optimizers.",
   "mass_escape_sequence": [
     {
       "R_n": "1e1",
@@ -143,7 +144,6 @@
     }
   ],
   "precision_dps": 80,
-  "recommended_normalization": "Median centering b_N = Q_N(N/2) (since first moment and variance diverge for phi_* for all 0 < s < 1), paired with L^p length normalization int f_N^p = 1 (equivalently a_N = (N / rho_bar_N)^{1/d}) in the weak-L^p topology supplemented by L^1 tightness (or quantile-function convergence in H^1(0,1) for h_N(u) = (rho_N(Q_N(Nu))/rho_max)^{s/2}).",
   "s05_q075_err": 5.0356702326704963e-20,
   "s05_q075_exact_4_over_3pi": "[0.424413181578387562050357 +/- 2.98e-25]",
   "symbolic_checks": {

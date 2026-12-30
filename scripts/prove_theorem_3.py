@@ -1,23 +1,26 @@
 #!/usr/bin/env python3
-"""Theorem 3: Exact 1D UEG linear-response stability, Euler-Maclaurin gradient functional,
-and exact Dirichlet-Poincare minimizer phi_*(Q_*(u)) = sin(pi u)^{2/s}.
+"""Theorem 3: 1D UEG linear-response stability (proved), Dirichlet-Poincare lemma on H_0^1(0,1)
+(proved), and formal asymptotic derivation of phi_* and A_*(s) (NOT rigorously proved for rho_N).
 
 Covers:
-  (3a) Exact 1-periodic Hessian H_s(k) of G(rho) - (-zeta(s)) L(rho) around rho = 1,
+  (3a) [PROVED] Exact 1-periodic Hessian H_s(k) of G(rho) - (-zeta(s)) L(rho) around rho = 1,
        exact cancellation of O(k^{s-1}) and O(k^0) as k -> 0^+, and leading term
        H_s(k) = (s(s+1)/12) * zeta(s-2) * k^2 + O(k^4) < 0.
-  (3b) Elementary 2-line proof of H_s(2*pi*n) < 0 for ALL n >= 1 and ALL 0 < s < 1
+  (3b) [PROVED] Elementary 2-line proof of H_s(2*pi*n) < 0 for ALL n >= 1 and ALL 0 < s < 1
        via -zeta(t) >= 1/(1-t) - 1/2 - t/8 = 1/((1-t)(2-t)) + t(2+t)/(8(2-t)),
-       plus rigorous asymptotic cutoff k_0(s) and dense 80-dps Arb check on (0, k_0(s)].
-  (3c) Exact Dirichlet-Poincare theorem:
+       plus rigorous asymptotic cutoff k_0(s) and dense 80-dps check on (0, k_0(s)].
+  (3c-var) [PROVED LEMMA on H_0^1(0,1)] Dirichlet-Poincare inequality:
          J[phi] = int (phi')^2 phi^{s-3} dy / int phi^{1+s} dy
                 = (4/s^2) * int_0^1 (h')^2 du / int_0^1 h^2 du >= 4*pi^2 / s^2,
-       with unique equality (up to translation/dilation) at h_*(u) = sin(pi u),
-       giving A_*(s) = c_H(s) * J_*(s) = (pi^2 (s+1) / (6s)) * |zeta(s-2)|,
-       lim_{s->0+} A_*(s) = zeta(3)/24, lim_{s->1-} A_*(s) = pi^2/36,
-       strictly beating the Lorentzian family (1+y^2)^{-alpha}.
+       with unique equality (up to translation/dilation) at h_*(u) = sin(pi u) for h in H_0^1(0,1).
+  (3c-asymp) [FORMAL ASYMPTOTIC DERIVATION] Connecting J_* = 4*pi^2/s^2 to the bulk gradient
+       term c_H(s) = (s(s+1)/24)*|zeta(s-2)| yields the formal candidate profile phi_*(Q_*(u)) =
+       sin(pi u)^{2/s} and formal coefficient A_*(s) = (pi^2 (s+1) / (6s)) * |zeta(s-2)|, with
+       limits zeta(3)/24 (s->0+) and pi^2/36 (s->1-). Justification of the Dirichlet boundary
+       condition h(0)=h(1)=0, control of the finite-N oscillatory remainder, and convergence
+       rho_N -> phi_* are NOT proved.
   (3d) Exact finite-N evaluation of the trial profile phi_* at s = 1/2 for N = 2, 4, 8, 16, 32,
-       verifying gap * N^2 converges monotonically down toward A_*(1/2) = 0.12576443.
+       showing gap * N^2 decreases monotonically toward A_*(1/2) = 0.12576443.
 """
 from __future__ import annotations
 
@@ -271,7 +274,7 @@ def main() -> None:
         assert sin_s05_rows[i]["gap_times_N2"] > sin_s05_rows[i + 1]["gap_times_N2"] > A_half
 
     result = {
-        "theorem": "T3_1d_ueg_stability_and_exact_dirichlet_poincare_profile",
+        "theorem": "T3_1d_ueg_stability_and_formal_dirichlet_poincare_derivation",
         "precision_dps": 80,
         "symbolic_checks": sym,
         "hessian_checks": hessian_checks,
@@ -296,10 +299,13 @@ def main() -> None:
         "sin_s05_finite_N": sin_s05_rows,
         "A_star_s05_float": A_half,
         "scope_note": (
-            "Strict second-order local optimality of rho=1 in L^2(T) holds for all 0<s<1 via the "
-            "elementary bound -zeta(t) >= 1/(1-t)-1/2-t/8. Full global equality c_LO(s,1) = -zeta(s) "
-            "and a rigorous proof of the finite-N Euler-Maclaurin upper remainder beyond the "
-            "heuristic/numerically verified A_*(s)/N^2 law remain open."
+            "PROVED: (3a)-(3b) strict second-order local optimality of rho=1 in L^2(T) for all "
+            "0<s<1 via -zeta(t) >= 1/(1-t)-1/2-t/8, and (3c-var) Dirichlet-Poincare inequality "
+            "J[phi] >= 4*pi^2/s^2 for h = (phi o Q)^{s/2} in H_0^1(0,1). FORMAL ASYMPTOTIC "
+            "DERIVATION ONLY: phi_*(Q_*(u)) = sin(pi u)^{2/s} and A_*(s) = pi^2*(s+1)*|zeta(s-2)|/(6s); "
+            "the Dirichlet boundary condition h(0)=h(1)=0, the finite-N Euler-Maclaurin oscillatory "
+            "remainder, global equality c_LO(s,1) = -zeta(s), and convergence rho_N -> phi_* are "
+            "NOT proved."
         ),
     }
 

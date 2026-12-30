@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""32 adversarial math/code and manifest SHA-256 tamper tests for PC-1612."""
+"""34 adversarial math/code and manifest SHA-256 tamper tests for PC-1612."""
 from __future__ import annotations
 
 import hashlib
@@ -58,6 +58,7 @@ def main() -> None:
 
     def check_t1_bounds(rows):
         for r in rows:
+            assert r["M_tilde"] > r["N"], "M_tilde = N holds only for a flat box, not an optimizer!"
             assert r["gap_lb_float_lower"] > 0.0
             assert arb_mid(r["eps_star"]) <= 1.0
             assert arb_mid(r["eps_star"]) > 0.0
@@ -156,8 +157,8 @@ def main() -> None:
     tests.append(must_fail("TMP-02_PYTHONOPTIMIZE_1_refused", lambda: run_opt_flag("scripts/prove_theorem_2.py", [], {"PYTHONOPTIMIZE": "1"})))
     # 3-5: T1 HLS & quantitative bound tampers
     tests.append(must_fail("TMP-03_T1_gaussian_exceeds_HLS", lambda: check_t1_hls([{"gaussian_ratio": "3.0", "C_HLS": "2.29"}])))
-    tests.append(must_fail("TMP-04_T1_negative_gap_lb", lambda: check_t1_bounds([{"gap_lb_float_lower": -1e-9, "eps_star": "0.1"}])))
-    tests.append(must_fail("TMP-05_T1_eps_star_gt_1", lambda: check_t1_bounds([{"gap_lb_float_lower": 1e-9, "eps_star": "1.2"}])))
+    tests.append(must_fail("TMP-04_T1_negative_gap_lb", lambda: check_t1_bounds([{"N": 1, "M_tilde": 2.0, "gap_lb_float_lower": -1e-9, "eps_star": "0.1"}])))
+    tests.append(must_fail("TMP-05_T1_eps_star_gt_1", lambda: check_t1_bounds([{"N": 1, "M_tilde": 2.0, "gap_lb_float_lower": 1e-9, "eps_star": "1.2"}])))
     tests.append(must_fail("TMP-06_T1_M_tilde_exp_corrupt", lambda: check_t1_exp(5.5)))
     tests.append(must_fail("TMP-07_T1_overlapping_bumps", lambda: check_ext_bump_disjoint(0.5, 0.4, 0.25)))
     tests.append(must_fail("TMP-08_T1_bad_h_not_gt_2R_plus_2w", lambda: check_ext_bump_disjoint(0.5, 1.2, 0.25)))
@@ -197,7 +198,17 @@ def main() -> None:
 
     # Sanity: verify clean data passes all validators too!
     check_t1_hls(t1["hls_table"])
-    check_t1_bounds(t1["bounds_1d_sample"])
+    check_t1_bounds(t1["bounds_1d_conditional_sample"])
+    # Also reject flat-box M_tilde == N in extra guard
+    tests.append(must_fail("TMP-33_T1_flat_box_M_eq_N_rejected", lambda: check_t1_bounds([{"N": 2, "M_tilde": 2.0, "gap_lb_float_lower": 1e-12, "eps_star": "1e-6"}])))
+    # Reject s=0.5 discrete value below continuum sin^4 trial
+    t5 = json.loads((ROOT / "data" / "results_t5.json").read_text())
+    def check_t5_beats_sin4(ms_rows):
+        for r in ms_rows:
+            if "minus_sin4" in r:
+                assert r["minus_sin4"] > 0.0
+    check_t5_beats_sin4(t5["mesh_convergence_summary"])
+    tests.append(must_fail("TMP-34_T5_below_sin4_rejected", lambda: check_t5_beats_sin4([{"minus_sin4": -1e-5}])))
     check_t1_exp(arb_mid(t1["M_tilde_scaling_exponent_s05"]["measured_between_10_and_20"]))
     check_t2_moments(t2["phi_star_normalization_table"])
     check_t2_q075(arb_mid(t2["s05_q075_exact_4_over_3pi"]))
@@ -211,7 +222,7 @@ def main() -> None:
     check_cpp_tol(cpp)
     check_c0_3d(arb_mid(t4["coulomb_3d_benchmarks"]["C0_3d_exact"]))
 
-    assert len(tests) == 32 and all(x["rejected"] for x in tests)
+    assert len(tests) == 34 and all(x["rejected"] for x in tests)
     out_path = ROOT / "data" / "tamper_report.json"
     out_path.write_text(json.dumps({"total": len(tests), "rejected": len(tests), "tests": tests}, indent=2, sort_keys=True) + "\n")
     print(f"TAMPER SUITE OK: {len(tests)}/{len(tests)} adversarial tests rejected")

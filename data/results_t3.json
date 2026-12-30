@@ -198,7 +198,7 @@
     }
   ],
   "precision_dps": 80,
-  "scope_note": "Strict second-order local optimality of rho=1 in L^2(T) holds for all 0<s<1 via the elementary bound -zeta(t) >= 1/(1-t)-1/2-t/8. Full global equality c_LO(s,1) = -zeta(s) and a rigorous proof of the finite-N Euler-Maclaurin upper remainder beyond the heuristic/numerically verified A_*(s)/N^2 law remain open.",
+  "scope_note": "PROVED: (3a)-(3b) strict second-order local optimality of rho=1 in L^2(T) for all 0<s<1 via -zeta(t) >= 1/(1-t)-1/2-t/8, and (3c-var) Dirichlet-Poincare inequality J[phi] >= 4*pi^2/s^2 for h = (phi o Q)^{s/2} in H_0^1(0,1). FORMAL ASYMPTOTIC DERIVATION ONLY: phi_*(Q_*(u)) = sin(pi u)^{2/s} and A_*(s) = pi^2*(s+1)*|zeta(s-2)|/(6s); the Dirichlet boundary condition h(0)=h(1)=0, the finite-N Euler-Maclaurin oscillatory remainder, global equality c_LO(s,1) = -zeta(s), and convergence rho_N -> phi_* are NOT proved.",
   "sin_s05_finite_N": [
     {
       "D2": 1.8466592276522,
@@ -256,5 +256,5 @@
     "midpoint_expansion_exact": "k*q + k^3*q''/24",
     "reciprocal_ineq_gap": "t*(2+t)/(8*(2-t)) > 0"
   },
-  "theorem": "T3_1d_ueg_stability_and_exact_dirichlet_poincare_profile"
+  "theorem": "T3_1d_ueg_stability_and_formal_dirichlet_poincare_derivation"
 }
